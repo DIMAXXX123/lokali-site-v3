@@ -1,118 +1,126 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLang } from "@/context/LanguageContext";
 import { translations } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
 
 const langLabels: Record<Lang, string> = { cg: "CG", en: "EN", ru: "RU" };
 
-const navLinks = [
-  { key: "home" as const, href: "#hero" },
-  { key: "services" as const, href: "#services" },
-  { key: "about" as const, href: "#about" },
-  { key: "howItWorks" as const, href: "#how-it-works" },
-  { key: "contact" as const, href: "#contact" },
-];
-
 export default function Navbar() {
   const { lang, setLang, t } = useLang();
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="#hero" className="text-xl font-bold tracking-tight">
-            <span className="text-gradient">Lokali</span>
-          </a>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.key}
-                href={link.href}
-                className="text-sm text-muted hover:text-foreground transition-colors"
+  const navItems = [
+    { label: t(translations.nav.services), href: "#services" },
+    { label: t(translations.nav.pricing), href: "#pricing" },
+    { label: t(translations.nav.process), href: "#process" },
+    { label: t(translations.nav.faq), href: "#faq" },
+  ];
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${
+        scrolled ? "nav-scrolled" : ""
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        {/* Logo */}
+        <a href="#" className="flex items-center gap-0.5 text-xl font-bold text-[#1A1A1A]">
+          Lokali
+          <span className="w-2 h-2 rounded-full bg-[#F59E0B] inline-block ml-0.5 mb-3" />
+        </a>
+
+        {/* Desktop nav */}
+        <div className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-[#6B7280] hover:text-[#1A1A1A] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+
+          {/* Language switcher */}
+          <div className="flex items-center gap-1 border border-[#E5E7EB] rounded-full px-1 py-0.5">
+            {(Object.keys(langLabels) as Lang[]).map((l) => (
+              <button
+                key={l}
+                onClick={() => setLang(l)}
+                className={`text-xs px-2.5 py-1 rounded-full transition-all font-medium ${
+                  lang === l
+                    ? "bg-[#F59E0B] text-white"
+                    : "text-[#6B7280] hover:text-[#1A1A1A]"
+                }`}
               >
-                {t(translations.nav[link.key])}
-              </a>
+                {langLabels[l]}
+              </button>
             ))}
           </div>
 
-          {/* Language switcher + CTA */}
-          <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center bg-surface rounded-lg p-1 gap-0.5">
-              {(Object.keys(langLabels) as Lang[]).map((l) => (
-                <button
-                  key={l}
-                  onClick={() => setLang(l)}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${
-                    lang === l
-                      ? "bg-accent text-white"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {langLabels[l]}
-                </button>
-              ))}
-            </div>
-            <a href="#contact" className="btn-cta text-sm !py-2 !px-5">
-              {t(translations.hero.cta)} &rarr;
-            </a>
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
-            aria-label="Toggle menu"
+          {/* CTA */}
+          <a
+            href="#contact"
+            className="bg-gradient-to-r from-[#F59E0B] to-[#EF4444] text-white text-sm font-semibold px-5 py-2 rounded-full hover:shadow-lg hover:shadow-orange-200 transition-all"
           >
-            <span className={`w-6 h-0.5 bg-foreground transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-            <span className={`w-6 h-0.5 bg-foreground transition-all ${menuOpen ? "opacity-0" : ""}`} />
-            <span className={`w-6 h-0.5 bg-foreground transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-          </button>
+            {t(translations.nav.contact)}
+          </a>
         </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden flex flex-col gap-1.5 p-2"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Menu"
+        >
+          <span className={`w-5 h-0.5 bg-[#1A1A1A] transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`w-5 h-0.5 bg-[#1A1A1A] transition-all ${menuOpen ? "opacity-0" : ""}`} />
+          <span className={`w-5 h-0.5 bg-[#1A1A1A] transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+        </button>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-xl border-t border-border">
-          <div className="px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.key}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="block text-base text-muted hover:text-foreground transition-colors"
-              >
-                {t(translations.nav[link.key])}
-              </a>
-            ))}
-            <div className="flex items-center gap-2 pt-3 border-t border-border">
-              {(Object.keys(langLabels) as Lang[]).map((l) => (
-                <button
-                  key={l}
-                  onClick={() => setLang(l)}
-                  className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all ${
-                    lang === l
-                      ? "bg-accent text-white"
-                      : "text-muted hover:text-foreground bg-surface"
-                  }`}
-                >
-                  {langLabels[l]}
-                </button>
-              ))}
-            </div>
+        <div className="md:hidden bg-white border-t border-[#E5E7EB] px-6 py-4 space-y-4">
+          {navItems.map((item) => (
             <a
-              href="#contact"
+              key={item.href}
+              href={item.href}
+              className="block text-sm font-medium text-[#6B7280] hover:text-[#1A1A1A]"
               onClick={() => setMenuOpen(false)}
-              className="btn-cta text-sm !py-2.5 w-full justify-center mt-2"
             >
-              {t(translations.hero.cta)} &rarr;
+              {item.label}
             </a>
+          ))}
+          <div className="flex gap-2 pt-2">
+            {(Object.keys(langLabels) as Lang[]).map((l) => (
+              <button
+                key={l}
+                onClick={() => { setLang(l); setMenuOpen(false); }}
+                className={`text-xs px-3 py-1.5 rounded-full font-medium ${
+                  lang === l ? "bg-[#F59E0B] text-white" : "border border-[#E5E7EB] text-[#6B7280]"
+                }`}
+              >
+                {langLabels[l]}
+              </button>
+            ))}
           </div>
+          <a
+            href="#contact"
+            className="block text-center bg-gradient-to-r from-[#F59E0B] to-[#EF4444] text-white text-sm font-semibold px-5 py-2.5 rounded-full"
+            onClick={() => setMenuOpen(false)}
+          >
+            {t(translations.nav.contact)}
+          </a>
         </div>
       )}
     </nav>

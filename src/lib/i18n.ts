@@ -2,382 +2,261 @@ export type Lang = "cg" | "en" | "ru";
 
 export const translations = {
   nav: {
-    home: { cg: "Početna", en: "Home", ru: "Главная" },
     services: { cg: "Usluge", en: "Services", ru: "Услуги" },
-    about: { cg: "O nama", en: "About", ru: "О нас" },
-    howItWorks: { cg: "Kako funkcioniše", en: "How it works", ru: "Как это работает" },
+    pricing: { cg: "Cijene", en: "Pricing", ru: "Цены" },
+    process: { cg: "Proces", en: "Process", ru: "Процесс" },
+    faq: { cg: "Pitanja", en: "FAQ", ru: "Вопросы" },
     contact: { cg: "Kontakt", en: "Contact", ru: "Контакт" },
   },
   hero: {
     headline: {
-      cg: "Vaši gosti čekaju odgovor.\nMi se pobrinemo da ga dobiju — odmah.",
-      en: "Your guests are waiting for a reply.\nWe make sure they get one — instantly.",
-      ru: "Ваши гости ждут ответа.\nМы позаботимся, чтобы они его получили — мгновенно.",
+      cg: "Vaš restoran zaslužuje AI asistenta",
+      en: "Your restaurant deserves an AI assistant",
+      ru: "Ваш ресторан заслуживает ИИ-ассистента",
     },
     subheadline: {
-      cg: "Automatizujemo komunikaciju, rezervacije i recenzije za restorane, hotele i apartmane u Crnoj Gori. Vi se fokusirajte na goste — mi brinemo o ostatku.",
-      en: "We automate communication, bookings, and reviews for restaurants, hotels, and rentals across Montenegro. You focus on your guests — we handle the rest.",
-      ru: "Автоматизируем коммуникацию, бронирования и отзывы для ресторанов, отелей и аренды в Черногории. Вы занимаетесь гостями — мы берём на себя остальное.",
+      cg: "Automatizujemo komunikaciju, rezervacije i meni za restorane, hotele i kafiće u Crnoj Gori. Vi se fokusirajte na goste — mi brinemo o ostatku.",
+      en: "We automate communication, bookings, and menus for restaurants, hotels, and cafés across Montenegro. You focus on your guests — we handle the rest.",
+      ru: "Автоматизируем коммуникацию, бронирования и меню для ресторанов, отелей и кафе в Черногории. Вы занимаетесь гостями — мы берём на себя остальное.",
     },
     cta: {
       cg: "Zakažite besplatan poziv",
       en: "Book a free call",
       ru: "Записаться на бесплатный звонок",
     },
+    ctaSecondary: {
+      cg: "Saznajte više",
+      en: "Learn more",
+      ru: "Узнать больше",
+    },
   },
-  benefits: [
-    {
-      icon: "clock",
-      title: {
-        cg: "Odgovor za 30 sekundi, 24/7",
-        en: "30-second replies, 24/7",
-        ru: "Ответ за 30 секунд, 24/7",
-      },
-      description: {
-        cg: "Vaši gosti dobijaju trenutni odgovor — čak i u 3 ujutru. Bez propuštenih poruka, bez izgubljenih rezervacija.",
-        en: "Your guests get instant answers — even at 3 AM. No missed messages, no lost bookings.",
-        ru: "Ваши гости получают мгновенный ответ — даже в 3 часа ночи. Ни одного потерянного сообщения, ни одной упущенной брони.",
-      },
+  trustBar: {
+    label: {
+      cg: "Vjeruju nam",
+      en: "Trusted by",
+      ru: "Нам доверяют",
     },
-    {
-      icon: "chart",
-      title: {
-        cg: "Do 40% više direktnih rezervacija",
-        en: "Up to 40% more direct bookings",
-        ru: "До 40% больше прямых бронирований",
-      },
-      description: {
-        cg: "Automatski odgovarajte na upite, predlažite slobodne termine i zaključujte rezervacije — bez posrednika.",
-        en: "Automatically respond to inquiries, suggest available dates, and close reservations — no middleman needed.",
-        ru: "Автоматически отвечайте на запросы, предлагайте свободные даты и закрывайте брони — без посредников.",
-      },
+  },
+  benefits: {
+    headline: {
+      cg: "Zašto izabrati Lokali?",
+      en: "Why choose Lokali?",
+      ru: "Почему выбирают Lokali?",
     },
-    {
-      icon: "globe",
-      title: {
-        cg: "Govori jezik vaših gostiju",
-        en: "Speaks your guests' language",
-        ru: "Говорит на языке ваших гостей",
-      },
-      description: {
-        cg: "Automatska komunikacija na crnogorskom, engleskom, ruskom, njemačkom i drugim jezicima. Bez barijera.",
-        en: "Automatic communication in Montenegrin, English, Russian, German, and more. Zero language barriers.",
-        ru: "Автоматическая коммуникация на черногорском, английском, русском, немецком и других языках. Никаких языковых барьеров.",
-      },
-    },
-    {
-      icon: "wrench",
-      title: {
-        cg: "Spremno za 3-5 dana",
-        en: "Ready in 3–5 days",
-        ru: "Готово за 3–5 дней",
-      },
-      description: {
-        cg: "Bez komplikovanih integracija. Postavimo, obučimo i pokrenemo — vi vidite rezultate odmah.",
-        en: "No complex integrations. We set it up, train it, and launch — you see results right away.",
-        ru: "Никаких сложных интеграций. Настраиваем, обучаем и запускаем — вы видите результат сразу.",
-      },
-    },
-  ],
-  services: {
-    packages: [
+    items: [
       {
-        icon: "chat",
-        name: {
-          cg: "Automatski Chat & Rezervacije",
-          en: "AI Chat & Booking",
-          ru: "Умный Чат и Бронирования",
-        },
+        emoji: "📈",
+        title: { cg: "Više rezervacija", en: "More bookings", ru: "Больше бронирований" },
         description: {
-          cg: "Vaš digitalni asistent koji odgovara gostima non-stop — na bilo kojem jeziku. Prima upite, predlaže termine i zaključuje rezervacije umjesto vas.",
-          en: "Your digital assistant that replies to guests around the clock — in any language. It handles inquiries, suggests availability, and closes bookings for you.",
-          ru: "Ваш цифровой ассистент, который отвечает гостям круглосуточно — на любом языке. Принимает запросы, предлагает свободные даты и закрывает бронирования за вас.",
-        },
-        features: {
-          cg: [
-            "Pametni chat na vašem sajtu (widget)",
-            "Automatski odgovori na WhatsApp i Instagram DM",
-            "Rezervacije i potvrde bez vašeg učešća",
-            "Odgovori na najčešća pitanja",
-            "Podrška za 10+ jezika",
-            "Mjesečni izvještaj o upitima i rezervacijama",
-          ],
-          en: [
-            "Smart chat widget on your website",
-            "Automated replies on WhatsApp and Instagram DM",
-            "Bookings and confirmations without your involvement",
-            "Answers to common questions",
-            "Support for 10+ languages",
-            "Monthly report on inquiries and bookings",
-          ],
-          ru: [
-            "Умный чат-виджет на вашем сайте",
-            "Автоматические ответы в WhatsApp и Instagram DM",
-            "Бронирования и подтверждения без вашего участия",
-            "Ответы на частые вопросы",
-            "Поддержка 10+ языков",
-            "Ежемесячный отчёт по запросам и бронированиям",
-          ],
-        },
-        price: "149",
-        cta: {
-          cg: "Želim automatske rezervacije",
-          en: "I want automated bookings",
-          ru: "Хочу автоматические бронирования",
+          cg: "AI asistent odgovara na upite 24/7 i automatski zaključuje rezervacije. Do 40% više direktnih bookinga bez posrednika.",
+          en: "AI assistant responds to inquiries 24/7 and automatically closes bookings. Up to 40% more direct bookings without intermediaries.",
+          ru: "ИИ-ассистент отвечает на запросы 24/7 и автоматически закрывает бронирования. До 40% больше прямых бронирований без посредников.",
         },
       },
       {
-        icon: "qr",
-        name: {
-          cg: "QR Meni & Sadržaj",
-          en: "QR Menu & Content",
-          ru: "QR-Меню и Контент",
-        },
+        emoji: "⚡",
+        title: { cg: "Manje ručnog rada", en: "Less manual work", ru: "Меньше ручной работы" },
         description: {
-          cg: "Digitalni meni sa QR kodom koji vaši gosti skeniraju za sekundu. Višejezični, sa slikama, opisima i alergenima.",
-          en: "A digital menu with a QR code your guests scan in a second. Multilingual, with photos, descriptions, and allergen info.",
-          ru: "Цифровое меню с QR-кодом, которое гости сканируют за секунду. Мультиязычное, с фото, описаниями и информацией об аллергенах.",
-        },
-        features: {
-          cg: [
-            "Digitalni meni sa QR kodom",
-            "Automatski prevod na 5+ jezika",
-            "Profesionalni opisi jela",
-            "Panel za samostalno ažuriranje",
-            "Prilagođen dizajn za vaš brend",
-          ],
-          en: [
-            "Digital menu with QR code",
-            "Automatic translation into 5+ languages",
-            "Professional dish descriptions",
-            "Self-service update panel",
-            "Custom design matching your brand",
-          ],
-          ru: [
-            "Цифровое меню с QR-кодом",
-            "Автоматический перевод на 5+ языков",
-            "Профессиональные описания блюд",
-            "Панель самостоятельного обновления",
-            "Индивидуальный дизайн под ваш бренд",
-          ],
-        },
-        price: "79",
-        cta: {
-          cg: "Hoću digitalni meni",
-          en: "I want a digital menu",
-          ru: "Хочу цифровое меню",
+          cg: "Zaboravite na kopiranje poruka i ručno odgovaranje. AI preuzima rutinske zadatke dok vi vodite posao.",
+          en: "Forget copying messages and manual replies. AI takes over routine tasks while you run your business.",
+          ru: "Забудьте о копировании сообщений и ручных ответах. ИИ берёт рутину на себя, пока вы управляете бизнесом.",
         },
       },
       {
-        icon: "message",
-        name: {
-          cg: "Komunikacija sa Gostima",
-          en: "Guest Communication",
-          ru: "Коммуникация с Гостями",
-        },
+        emoji: "😊",
+        title: { cg: "Zadovoljniji gosti", en: "Happier guests", ru: "Довольные гости" },
         description: {
-          cg: "Automatske poruke gostima prije, tokom i poslije boravka. Check-in instrukcije, preporuke za restorane, obavještenja o odjavi.",
-          en: "Automated messages to guests before, during, and after their stay. Check-in instructions, restaurant tips, checkout reminders.",
-          ru: "Автоматические сообщения гостям до, во время и после пребывания. Инструкции по заселению, рекомендации ресторанов, напоминания о выезде.",
-        },
-        features: {
-          cg: [
-            "Automatska poruka dobrodošlice",
-            "Check-in instrukcije sa mapom",
-            "Lokalne preporuke",
-            "Poruka za check-out i zahvalnica",
-            "WhatsApp, Viber, SMS ili email",
-            "Personalizovano za svaki objekat",
-          ],
-          en: [
-            "Automatic welcome message",
-            "Check-in instructions with map",
-            "Local recommendations",
-            "Check-out message and thank-you note",
-            "WhatsApp, Viber, SMS, or email",
-            "Personalized for each property",
-          ],
-          ru: [
-            "Автоматическое приветственное сообщение",
-            "Инструкции по заселению с картой",
-            "Локальные рекомендации",
-            "Сообщение при выезде и благодарность",
-            "WhatsApp, Viber, SMS или email",
-            "Персонализировано для каждого объекта",
-          ],
-        },
-        price: "99",
-        cta: {
-          cg: "Želim bolju komunikaciju sa gostima",
-          en: "I want better guest communication",
-          ru: "Хочу лучшую коммуникацию с гостями",
-        },
-      },
-      {
-        icon: "star",
-        name: {
-          cg: "Recenzije & Reputacija",
-          en: "Reviews & Reputation",
-          ru: "Отзывы и Репутация",
-        },
-        description: {
-          cg: "Automatski tražimo recenzije od zadovoljnih gostiju i pomažemo vam da odgovorite na svaku — brzo i profesionalno.",
-          en: "We automatically ask happy guests to leave a review and help you respond to every one — quickly and professionally.",
-          ru: "Автоматически просим довольных гостей оставить отзыв и помогаем вам ответить на каждый — быстро и профессионально.",
-        },
-        features: {
-          cg: [
-            "Automatski zahtjev za recenziju",
-            "Usmjeravanje na Google, TripAdvisor, Booking",
-            "Generisani odgovori na recenzije",
-            "Obavještenje o novim recenzijama",
-            "Mjesečni izvještaj o reputaciji",
-          ],
-          en: [
-            "Automatic review request after checkout",
-            "Smart routing to Google, TripAdvisor, Booking",
-            "Pre-written review responses",
-            "Real-time notifications for new reviews",
-            "Monthly reputation report",
-          ],
-          ru: [
-            "Автоматический запрос отзыва после выезда",
-            "Перенаправление на Google, TripAdvisor, Booking",
-            "Готовые ответы на отзывы",
-            "Уведомления о новых отзывах",
-            "Ежемесячный отчёт по репутации",
-          ],
-        },
-        price: "89",
-        cta: {
-          cg: "Želim više pozitivnih recenzija",
-          en: "I want more positive reviews",
-          ru: "Хочу больше положительных отзывов",
+          cg: "Trenutni odgovori na svakom jeziku, personalizovane preporuke i besprijekorno iskustvo od prvog kontakta.",
+          en: "Instant replies in every language, personalized recommendations, and a seamless experience from first contact.",
+          ru: "Мгновенные ответы на любом языке, персонализированные рекомендации и безупречный опыт с первого контакта.",
         },
       },
     ],
-    combo: {
-      name: {
-        cg: "Sve u jednom — Kompletno rješenje",
-        en: "All-in-One — Complete Solution",
-        ru: "Всё включено — Полное решение",
-      },
-      description: {
-        cg: "Sva 4 paketa zajedno po posebnoj cijeni. Za one koji žele potpunu automatizaciju od prvog kontakta do posljednje recenzije.",
-        en: "All 4 packages bundled at a special price. For those who want full automation from first contact to last review.",
-        ru: "Все 4 пакета вместе по специальной цене. Для тех, кто хочет полную автоматизацию — от первого контакта до последнего отзыва.",
-      },
-      price: "349",
-      oldPrice: "416",
-      cta: {
-        cg: "Hoću kompletno rješenje",
-        en: "I want the full package",
-        ru: "Хочу полное решение",
-      },
-    },
   },
-  howItWorks: {
+  services: {
     headline: {
-      cg: "Kako to funkcioniše?",
-      en: "How does it work?",
-      ru: "Как это работает?",
+      cg: "Naše usluge",
+      en: "Our services",
+      ru: "Наши услуги",
     },
     subheadline: {
-      cg: "Četiri koraka od prvog poziva do prvih rezultata.",
-      en: "Four steps from first call to first results.",
-      ru: "Четыре шага от первого звонка до первых результатов.",
+      cg: "Sve što vam treba za digitalnu transformaciju vašeg biznisa.",
+      en: "Everything you need to digitally transform your business.",
+      ru: "Всё, что нужно для цифровой трансформации вашего бизнеса.",
+    },
+    items: [
+      {
+        icon: "💬",
+        name: { cg: "AI Chatbot", en: "AI Chatbot", ru: "AI Чатбот" },
+        description: {
+          cg: "Pametni chatbot koji odgovara gostima na vašem sajtu, WhatsApp-u i Instagram-u. Govori 10+ jezika, prima rezervacije i odgovara na pitanja — non-stop.",
+          en: "Smart chatbot that replies to guests on your website, WhatsApp, and Instagram. Speaks 10+ languages, takes bookings, and answers questions — around the clock.",
+          ru: "Умный чатбот, который отвечает гостям на вашем сайте, WhatsApp и Instagram. Говорит на 10+ языках, принимает бронирования и отвечает на вопросы — круглосуточно.",
+        },
+        features: {
+          cg: ["Widget za sajt", "WhatsApp & Instagram integracija", "Automatske rezervacije", "10+ jezika"],
+          en: ["Website widget", "WhatsApp & Instagram integration", "Automated bookings", "10+ languages"],
+          ru: ["Виджет для сайта", "Интеграция с WhatsApp и Instagram", "Автоматические бронирования", "10+ языков"],
+        },
+      },
+      {
+        icon: "📱",
+        name: { cg: "QR Meni", en: "QR Menu", ru: "QR-Меню" },
+        description: {
+          cg: "Digitalni meni koji gosti skeniraju za sekundu. Višejezični, sa slikama jela, opisima i informacijom o alergenima. Ažurirajte sami kad god želite.",
+          en: "Digital menu guests scan in a second. Multilingual, with food photos, descriptions, and allergen info. Update it yourself whenever you want.",
+          ru: "Цифровое меню, которое гости сканируют за секунду. Мультиязычное, с фото блюд, описаниями и аллергенами. Обновляйте сами когда хотите.",
+        },
+        features: {
+          cg: ["QR kod za svaki sto", "Automatski prevod", "Panel za ažuriranje", "Prilagođen dizajn"],
+          en: ["QR code for every table", "Auto-translation", "Self-service panel", "Custom design"],
+          ru: ["QR-код для каждого стола", "Автоперевод", "Панель обновления", "Индивидуальный дизайн"],
+        },
+      },
+      {
+        icon: "📅",
+        name: { cg: "Booking Sistem", en: "Booking System", ru: "Система Бронирования" },
+        description: {
+          cg: "Automatski sistem za rezervacije koji radi 24/7. Gosti biraju termin, dobijaju potvrdu, a vi vidite sve u jednom panelu. Bez telefonskih poziva.",
+          en: "Automated booking system that works 24/7. Guests pick a slot, get a confirmation, and you see everything in one dashboard. No phone calls needed.",
+          ru: "Автоматическая система бронирования, работающая 24/7. Гости выбирают время, получают подтверждение, а вы видите всё в одной панели. Без звонков.",
+        },
+        features: {
+          cg: ["Online rezervacije", "SMS/email potvrde", "Kalendar sinhronizacija", "Bez duplikata"],
+          en: ["Online reservations", "SMS/email confirmations", "Calendar sync", "No duplicates"],
+          ru: ["Онлайн бронирования", "SMS/email подтверждения", "Синхронизация календаря", "Без дублирования"],
+        },
+      },
+      {
+        icon: "📣",
+        name: { cg: "Social Media AI", en: "Social Media AI", ru: "Social Media AI" },
+        description: {
+          cg: "Automatski odgovori na komentare i poruke na društvenim mrežama. Upravljanje recenzijama na Google, TripAdvisor i Booking. Više pozitivnih ocjena, manje stresa.",
+          en: "Automated replies to social media comments and messages. Review management on Google, TripAdvisor, and Booking. More positive ratings, less stress.",
+          ru: "Автоматические ответы на комментарии и сообщения в соцсетях. Управление отзывами на Google, TripAdvisor и Booking. Больше положительных оценок, меньше стресса.",
+        },
+        features: {
+          cg: ["Google & TripAdvisor odgovori", "Instagram & Facebook DM", "Mjesečni izvještaji", "Reputacija na autopilotu"],
+          en: ["Google & TripAdvisor replies", "Instagram & Facebook DM", "Monthly reports", "Reputation on autopilot"],
+          ru: ["Ответы на Google и TripAdvisor", "Instagram и Facebook DM", "Ежемесячные отчёты", "Репутация на автопилоте"],
+        },
+      },
+    ],
+  },
+  pricing: {
+    headline: {
+      cg: "Jednostavne cijene, bez skrivenih troškova",
+      en: "Simple pricing, no hidden fees",
+      ru: "Простые цены, без скрытых платежей",
+    },
+    subheadline: {
+      cg: "Izaberite plan koji odgovara vašem biznisu. Otkazujete kad hoćete.",
+      en: "Choose the plan that fits your business. Cancel anytime.",
+      ru: "Выберите план, который подходит вашему бизнесу. Отменяйте когда хотите.",
+    },
+    monthly: { cg: "/mjesečno", en: "/month", ru: "/месяц" },
+    plans: [
+      {
+        name: { cg: "Starter", en: "Starter", ru: "Стартер" },
+        price: "149",
+        description: {
+          cg: "Za male restorane i kafiće koji žele automatski chat i osnovne rezervacije.",
+          en: "For small restaurants and cafés wanting automated chat and basic bookings.",
+          ru: "Для небольших ресторанов и кафе с автоматическим чатом и базовыми бронированиями.",
+        },
+        features: {
+          cg: ["AI chatbot na sajtu", "Do 500 poruka/mjesečno", "1 jezik", "Email podrška", "Mjesečni izvještaj"],
+          en: ["AI chatbot on website", "Up to 500 messages/mo", "1 language", "Email support", "Monthly report"],
+          ru: ["AI чатбот на сайте", "До 500 сообщений/мес", "1 язык", "Поддержка по email", "Ежемесячный отчёт"],
+        },
+        popular: false,
+      },
+      {
+        name: { cg: "Growth", en: "Growth", ru: "Рост" },
+        price: "249",
+        description: {
+          cg: "Za aktivne restorane i hotele kojima treba više kanala i jezika.",
+          en: "For active restaurants and hotels needing more channels and languages.",
+          ru: "Для активных ресторанов и отелей с несколькими каналами и языками.",
+        },
+        features: {
+          cg: ["Sve iz Starter plana", "WhatsApp & Instagram integracija", "Do 2000 poruka/mjesečno", "5 jezika", "QR Meni uključen", "Prioritetna podrška"],
+          en: ["Everything in Starter", "WhatsApp & Instagram integration", "Up to 2000 messages/mo", "5 languages", "QR Menu included", "Priority support"],
+          ru: ["Всё из плана Стартер", "Интеграция WhatsApp и Instagram", "До 2000 сообщений/мес", "5 языков", "QR-меню включено", "Приоритетная поддержка"],
+        },
+        popular: true,
+      },
+      {
+        name: { cg: "Premium", en: "Premium", ru: "Премиум" },
+        price: "349",
+        description: {
+          cg: "Kompletno rješenje za hotele i lance restorana. Sve usluge, bez ograničenja.",
+          en: "Complete solution for hotels and restaurant chains. All services, no limits.",
+          ru: "Полное решение для отелей и сетей ресторанов. Все услуги, без ограничений.",
+        },
+        features: {
+          cg: ["Sve iz Growth plana", "Neograničene poruke", "10+ jezika", "Booking sistem", "Social Media AI", "Lični account manager", "Prilagođene integracije"],
+          en: ["Everything in Growth", "Unlimited messages", "10+ languages", "Booking system", "Social Media AI", "Dedicated account manager", "Custom integrations"],
+          ru: ["Всё из плана Рост", "Безлимитные сообщения", "10+ языков", "Система бронирования", "Social Media AI", "Персональный менеджер", "Индивидуальные интеграции"],
+        },
+        popular: false,
+      },
+    ],
+    cta: {
+      cg: "Započnite besplatno",
+      en: "Start free",
+      ru: "Начать бесплатно",
+    },
+  },
+  process: {
+    headline: {
+      cg: "Kako početi?",
+      en: "How to get started?",
+      ru: "Как начать?",
+    },
+    subheadline: {
+      cg: "Četiri jednostavna koraka od poziva do rezultata.",
+      en: "Four simple steps from call to results.",
+      ru: "Четыре простых шага от звонка до результатов.",
     },
     steps: [
       {
-        icon: "phone",
-        title: { cg: "Javite nam se", en: "Get in touch", ru: "Свяжитесь с нами" },
+        number: "01",
+        title: { cg: "Poziv", en: "Call", ru: "Звонок" },
         description: {
-          cg: "Popunite formu ili nas pozovite. Razgovaramo 15 minuta — besplatno, bez obaveza.",
-          en: "Fill out the form or give us a call. We chat for 15 minutes — free, no strings attached.",
-          ru: "Заполните форму или позвоните. Поговорим 15 минут — бесплатно, без обязательств.",
+          cg: "Zakažite besplatan poziv od 15 minuta. Ispričajte nam o svom biznisu i izazovima.",
+          en: "Book a free 15-minute call. Tell us about your business and challenges.",
+          ru: "Запишитесь на бесплатный 15-минутный звонок. Расскажите о бизнесе и задачах.",
         },
       },
       {
-        icon: "search",
-        title: { cg: "Analiziramo vaš biznis", en: "We analyze your business", ru: "Анализируем ваш бизнес" },
+        number: "02",
+        title: { cg: "Analiza", en: "Analysis", ru: "Анализ" },
         description: {
-          cg: "Pogledamo vaš sajt, socijalne mreže, način komunikacije sa gostima. Predlažemo tačno rješenje koje vam treba.",
-          en: "We review your website, social media, and how you communicate with guests. We propose the exact solution you need.",
-          ru: "Смотрим ваш сайт, соцсети, как вы общаетесь с гостями. Предлагаем именно то решение, которое вам нужно.",
+          cg: "Analiziramo vaš sajt, mreže i komunikaciju. Predlažemo tačno rješenje za vas.",
+          en: "We analyze your website, social media, and communication. We propose the exact solution for you.",
+          ru: "Анализируем ваш сайт, соцсети и коммуникацию. Предлагаем точное решение для вас.",
         },
       },
       {
-        icon: "gear",
-        title: { cg: "Postavljamo za 3-5 dana", en: "We set up in 3–5 days", ru: "Настраиваем за 3–5 дней" },
+        number: "03",
+        title: { cg: "Implementacija", en: "Implementation", ru: "Внедрение" },
         description: {
-          cg: "Konfigurišemo sve: odgovore, ton komunikacije, jezike, integracije. Vi samo odobrite — mi radimo.",
-          en: "We configure everything: replies, communication tone, languages, integrations. You approve — we do the work.",
-          ru: "Конфигурируем всё: ответы, тон общения, языки, интеграции. Вы одобряете — мы делаем.",
+          cg: "Postavljamo sve za 3-5 dana. Konfigurišemo, testiramo i puštamo u rad.",
+          en: "We set everything up in 3–5 days. Configure, test, and go live.",
+          ru: "Настраиваем всё за 3–5 дней. Конфигурируем, тестируем и запускаем.",
         },
       },
       {
-        icon: "rocket",
-        title: { cg: "Pokrećemo + podržavamo", en: "Launch + ongoing support", ru: "Запуск + поддержка" },
+        number: "04",
+        title: { cg: "Rezultati", en: "Results", ru: "Результаты" },
         description: {
-          cg: "Puštamo u rad i pratimo rezultate. Ako nešto treba prilagoditi — prilagodimo. Podrška je uključena, uvijek.",
-          en: "We go live and monitor results. If something needs tweaking — we tweak it. Support is always included.",
-          ru: "Запускаем и отслеживаем результаты. Если что-то нужно подкрутить — подкрутим. Поддержка включена всегда.",
+          cg: "Pratimo performanse i optimizujemo. Vi vidite rezultate — mi brinemo o tehnici.",
+          en: "We monitor performance and optimize. You see results — we handle the tech.",
+          ru: "Отслеживаем показатели и оптимизируем. Вы видите результаты — мы занимаемся техникой.",
         },
       },
     ],
-  },
-  about: {
-    headline: {
-      cg: "Mi smo Tima i Dima. Pravimo digitalnog asistenta za vaš biznis.",
-      en: "We're Tima and Dima. We build digital assistants for your business.",
-      ru: "Мы — Тима и Дима. Создаём цифровых ассистентов для вашего бизнеса.",
-    },
-    text: {
-      cg: "Odrasli smo u Crnoj Gori. Znamo kako izgleda sezona — gužva, milion poruka, gosti koji čekaju odgovor, a vi jedva stižete. Znamo jer smo to gledali svaki dan.\n\nZato smo napravili nešto praktično: digitalne alate koji odgovaraju umjesto vas, primaju rezervacije i traže recenzije. Bez komplikacija, bez skupih sistema — samo ono što vam treba da radite manje, a zaradite više.\n\nMladi smo, ali znamo tehnologiju iznutra. I znamo crnogorski turizam iznutra. To je naša prednost.",
-      en: "We grew up in Montenegro. We know what the season looks like — the rush, a thousand messages, guests waiting for a reply while you can barely keep up. We know because we've watched it happen every day.\n\nThat's why we built something practical: digital tools that reply on your behalf, take bookings, and collect reviews. No complexity, no expensive systems — just what you need to work less and earn more.\n\nWe're young, but we know technology inside out. And we know Montenegrin hospitality inside out. That's our edge.",
-      ru: "Мы выросли в Черногории. Мы знаем, как выглядит сезон — суета, тысяча сообщений, гости ждут ответа, а вы едва успеваете. Знаем, потому что видели это каждый день.\n\nПоэтому мы создали кое-что практичное: цифровые инструменты, которые отвечают за вас, принимают бронирования и собирают отзывы. Без сложностей, без дорогих систем — только то, что нужно, чтобы работать меньше, а зарабатывать больше.\n\nМы молодые, но мы знаем технологии изнутри. И знаем черногорский туризм изнутри. Это наше преимущество.",
-    },
-    whyUs: {
-      headline: { cg: "Zašto mi?", en: "Why us?", ru: "Почему мы?" },
-      reasons: [
-        {
-          icon: "home",
-          title: { cg: "Lokalni smo.", en: "We're local.", ru: "Мы местные." },
-          description: {
-            cg: "Govorimo vaš jezik, znamo vaše probleme, razumijemo sezonu.",
-            en: "We speak your language, know your challenges, and understand the season.",
-            ru: "Говорим на вашем языке, знаем ваши проблемы, понимаем сезон.",
-          },
-        },
-        {
-          icon: "zap",
-          title: { cg: "Brzi smo.", en: "We're fast.", ru: "Мы быстрые." },
-          description: {
-            cg: "Postavljamo za 3-5 dana, ne za 3 mjeseca.",
-            en: "Set up in 3–5 days, not 3 months.",
-            ru: "Настройка за 3–5 дней, а не за 3 месяца.",
-          },
-        },
-        {
-          icon: "coins",
-          title: { cg: "Pristupačni smo.", en: "We're affordable.", ru: "Мы доступные." },
-          description: {
-            cg: "Bez velikih unaprijed troškova. Plaćate mjesečno, otkazujete kad hoćete.",
-            en: "No big upfront costs. Pay monthly, cancel anytime.",
-            ru: "Без больших предоплат. Платите помесячно, отменяете когда хотите.",
-          },
-        },
-        {
-          icon: "handshake",
-          title: { cg: "Lični pristup.", en: "Personal touch.", ru: "Личный подход." },
-          description: {
-            cg: "Nismo korporacija. Radimo direktno sa vama. Kad pozovete — javimo se mi.",
-            en: "We're not a corporation. We work directly with you. When you call — we pick up.",
-            ru: "Мы не корпорация. Работаем напрямую с вами. Когда звоните — отвечаем мы.",
-          },
-        },
-      ],
-    },
   },
   testimonials: {
     headline: {
@@ -392,23 +271,26 @@ export const translations = {
           en: "Since we started using automated replies, our bookings went up by 35%. Guests get an answer right away — in their own language.",
           ru: "С тех пор как мы подключили автоматические ответы, количество бронирований выросло на 35%. Гости получают ответ мгновенно — и на своём языке.",
         },
-        author: { cg: "Marko D., Hotel & Spa, Budva", en: "Marko D., Hotel & Spa, Budva", ru: "Марко Д., Hotel & Spa, Будва" },
+        author: "Marko D.",
+        business: { cg: "Hotel & Spa, Budva", en: "Hotel & Spa, Budva", ru: "Hotel & Spa, Будва" },
       },
       {
         quote: {
           cg: "Ranije sam gubio goste jer nisam stizao da odgovorim na sve poruke. Sada se sve rješava automatski, a ja se fokusiram na ono što radim najbolje.",
-          en: "I used to lose guests because I couldn't reply to every message in time. Now everything is handled automatically, and I focus on what I do best.",
+          en: "I used to lose guests because I couldn't reply to every message. Now everything is handled automatically, and I focus on what I do best.",
           ru: "Раньше я терял гостей, потому что не успевал отвечать на все сообщения. Теперь всё работает автоматически, а я занимаюсь тем, что умею лучше всего.",
         },
-        author: { cg: "Ana P., Apartmani, Kotor", en: "Ana P., Apartments, Kotor", ru: "Ана П., Апартаменты, Котор" },
+        author: "Ana P.",
+        business: { cg: "Apartmani, Kotor", en: "Apartments, Kotor", ru: "Апартаменты, Котор" },
       },
       {
         quote: {
-          cg: "Postavio sam za 3 dana i odmah vidio razliku. Preporučujem svima u turizmu.",
-          en: "Set up in 3 days, saw results immediately. I recommend it to everyone in hospitality.",
-          ru: "Настроили за 3 дня — результат увидел сразу. Рекомендую всем, кто работает в туризме.",
+          cg: "Postavio sam za 3 dana i odmah vidio razliku. QR meni je fantastičan — gosti vole što mogu vidjeti jela na svom jeziku.",
+          en: "Set up in 3 days and saw results immediately. The QR menu is fantastic — guests love seeing dishes in their own language.",
+          ru: "Настроили за 3 дня — результат увидел сразу. QR-меню — фантастика, гостям нравится видеть блюда на своём языке.",
         },
-        author: { cg: "Nikola S., Restoran, Tivat", en: "Nikola S., Restaurant, Tivat", ru: "Никола С., Ресторан, Тиват" },
+        author: "Nikola S.",
+        business: { cg: "Restoran, Tivat", en: "Restaurant, Tivat", ru: "Ресторан, Тиват" },
       },
     ],
   },
@@ -447,8 +329,8 @@ export const translations = {
         },
         answer: {
           cg: "Da, možete otkazati bilo kada. Nema ugovora na duži period — plaćate mjesečno.",
-          en: "Yes, you can cancel anytime. There are no long-term contracts — you pay monthly.",
-          ru: "Да, вы можете отменить в любое время. Нет долгосрочных контрактов — платите помесячно.",
+          en: "Yes, you can cancel anytime. No long-term contracts — you pay monthly.",
+          ru: "Да, можете отменить в любое время. Нет долгосрочных контрактов — платите помесячно.",
         },
       },
       {
@@ -458,9 +340,9 @@ export const translations = {
           ru: "На каких языках работает AI-ассистент?",
         },
         answer: {
-          cg: "Podržava 10+ jezika uključujući crnogorski, engleski, ruski, njemački, italijanski, francuski i druge.",
-          en: "It supports 10+ languages including Montenegrin, English, Russian, German, Italian, French, and more.",
-          ru: "Поддерживает 10+ языков, включая черногорский, английский, русский, немецкий, итальянский, французский и другие.",
+          cg: "Podržava 10+ jezika uključujući crnogorski, engleski, ruski, njemački, italijanski i druge.",
+          en: "It supports 10+ languages including Montenegrin, English, Russian, German, Italian, and more.",
+          ru: "Поддерживает 10+ языков, включая черногорский, английский, русский, немецкий, итальянский и другие.",
         },
       },
       {
@@ -471,17 +353,29 @@ export const translations = {
         },
         answer: {
           cg: "Da. Prilagođavamo ton komunikacije vašem brendu. Gosti neće znati da razgovaraju sa automatom.",
-          en: "Yes. We customize the communication tone to match your brand. Guests won't know they're talking to an automated system.",
+          en: "Yes. We customize the tone to match your brand. Guests won't know they're talking to an automated system.",
           ru: "Да. Мы настраиваем тон общения под ваш бренд. Гости не поймут, что разговаривают с автоматом.",
+        },
+      },
+      {
+        question: {
+          cg: "Šta ako nisam zadovoljan rezultatima?",
+          en: "What if I'm not satisfied with the results?",
+          ru: "Что если меня не устроят результаты?",
+        },
+        answer: {
+          cg: "Nudimo besplatno podešavanje tokom prvog mjeseca. Ako niste zadovoljni — otkazujete bez ikakvih troškova.",
+          en: "We offer free adjustments during the first month. If you're not happy — cancel with no fees whatsoever.",
+          ru: "Мы предлагаем бесплатную настройку в течение первого месяца. Если не понравится — отмените без каких-либо затрат.",
         },
       },
     ],
   },
   ctaBanner: {
     headline: {
-      cg: "Spremni da prestanete gubiti goste?",
-      en: "Ready to stop losing guests?",
-      ru: "Готовы перестать терять гостей?",
+      cg: "Spremni?",
+      en: "Ready?",
+      ru: "Готовы?",
     },
     subheadline: {
       cg: "Besplatan poziv od 15 minuta. Bez obaveza. Kažemo vam tačno šta možemo uraditi za vas.",
@@ -494,32 +388,28 @@ export const translations = {
       ru: "Записаться на звонок",
     },
   },
-  contact: {
-    headline: { cg: "Hajde da pričamo.", en: "Let's talk.", ru: "Давайте поговорим." },
-    subheadline: {
-      cg: "Popunite formu ili nam pišite direktno. Odgovaramo u roku od 2 sata — obećavamo.",
-      en: "Fill out the form or message us directly. We reply within 2 hours — promise.",
-      ru: "Заполните форму или напишите нам напрямую. Отвечаем в течение 2 часов — обещаем.",
-    },
-    form: {
-      name: { cg: "Ime i prezime", en: "Full name", ru: "Имя и фамилия" },
-      email: { cg: "Email", en: "Email", ru: "Email" },
-      phone: { cg: "Telefon (opciono)", en: "Phone (optional)", ru: "Телефон (необязательно)" },
-      businessType: { cg: "Tip biznisa", en: "Business type", ru: "Тип бизнеса" },
-      businessOptions: {
-        cg: ["Restoran", "Hotel", "Apartmani", "Drugo"],
-        en: ["Restaurant", "Hotel", "Apartments", "Other"],
-        ru: ["Ресторан", "Отель", "Апартаменты", "Другое"],
-      },
-      message: { cg: "Poruka", en: "Message", ru: "Сообщение" },
-      submit: { cg: "Pošalji upit", en: "Send inquiry", ru: "Отправить заявку" },
-    },
-  },
   footer: {
+    services: { cg: "Usluge", en: "Services", ru: "Услуги" },
+    company: { cg: "Kompanija", en: "Company", ru: "Компания" },
+    support: { cg: "Podrška", en: "Support", ru: "Поддержка" },
+    contact: { cg: "Kontakt", en: "Contact", ru: "Контакт" },
+    chatbot: { cg: "AI Chatbot", en: "AI Chatbot", ru: "AI Чатбот" },
+    qrMenu: { cg: "QR Meni", en: "QR Menu", ru: "QR-Меню" },
+    booking: { cg: "Booking Sistem", en: "Booking System", ru: "Система бронирования" },
+    socialAi: { cg: "Social Media AI", en: "Social Media AI", ru: "Social Media AI" },
+    about: { cg: "O nama", en: "About us", ru: "О нас" },
+    blog: { cg: "Blog", en: "Blog", ru: "Блог" },
+    careers: { cg: "Karijere", en: "Careers", ru: "Карьера" },
+    helpCenter: { cg: "Pomoć", en: "Help Center", ru: "Центр помощи" },
+    docs: { cg: "Dokumentacija", en: "Documentation", ru: "Документация" },
+    status: { cg: "Status", en: "Status", ru: "Статус" },
+    email: "info@lokali.me",
+    phone: "+382 69 123 456",
+    location: { cg: "Podgorica, Crna Gora", en: "Podgorica, Montenegro", ru: "Подгорица, Черногория" },
     copy: {
-      cg: "Lokali. Digitalna rješenja za turizam i ugostiteljstvo u Crnoj Gori.",
-      en: "Lokali. Digital solutions for hospitality and tourism in Montenegro.",
-      ru: "Lokali. Цифровые решения для туризма и гостеприимства в Черногории.",
+      cg: "© 2025 Lokali. Sva prava zadržana.",
+      en: "© 2025 Lokali. All rights reserved.",
+      ru: "© 2025 Lokali. Все права защищены.",
     },
   },
 } as const;

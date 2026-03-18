@@ -1,49 +1,47 @@
 "use client";
 
-import { useState } from "react";
 import { useLang } from "@/context/LanguageContext";
 import { translations } from "@/lib/i18n";
 import ScrollReveal from "./ScrollReveal";
 
 export default function Testimonials() {
   const { t } = useLang();
-  const [active, setActive] = useState(0);
-  const items = translations.testimonials.items;
 
   return (
-    <section className="py-24 px-4">
-      <div className="max-w-4xl mx-auto">
+    <section className="py-20 md:py-28 bg-[#F3F4F6]">
+      <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-[#1A1A1A] mb-16">
             {t(translations.testimonials.headline)}
           </h2>
         </ScrollReveal>
 
-        <ScrollReveal>
-          <div className="glass-card p-8 sm:p-12 text-center min-h-[220px] flex flex-col items-center justify-center">
-            <svg className="w-10 h-10 text-accent/30 mb-6" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />
-            </svg>
-            <blockquote className="text-lg sm:text-xl leading-relaxed mb-6 max-w-2xl">
-              &ldquo;{t(items[active].quote)}&rdquo;
-            </blockquote>
-            <p className="text-muted text-sm font-medium">{t(items[active].author)}</p>
-          </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {translations.testimonials.items.map((item, i) => (
+            <ScrollReveal key={i} delay={i * 100}>
+              <div className="warm-card p-8 h-full flex flex-col">
+                {/* Stars */}
+                <div className="text-[#F59E0B] text-lg mb-4">★★★★★</div>
 
-          {/* Dots */}
-          <div className="flex justify-center gap-2 mt-6">
-            {items.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  i === active ? "bg-accent w-8" : "bg-muted/30 hover:bg-muted/50"
-                }`}
-                aria-label={`Testimonial ${i + 1}`}
-              />
-            ))}
-          </div>
-        </ScrollReveal>
+                {/* Quote */}
+                <p className="text-[#1A1A1A] leading-relaxed flex-1 mb-6">
+                  &ldquo;{t(item.quote)}&rdquo;
+                </p>
+
+                {/* Author */}
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FEF3C7] to-[#FBBF24] flex items-center justify-center text-white font-bold text-sm">
+                    {item.author.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-[#1A1A1A]">{item.author}</div>
+                    <div className="text-xs text-[#6B7280]">{t(item.business)}</div>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
       </div>
     </section>
   );

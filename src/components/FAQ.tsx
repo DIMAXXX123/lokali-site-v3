@@ -10,45 +10,40 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-24 px-4 bg-surface/50">
-      <div className="max-w-3xl mx-auto">
+    <section id="faq" className="py-20 md:py-28">
+      <div className="max-w-3xl mx-auto px-6">
         <ScrollReveal>
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-[#1A1A1A] mb-16">
             {t(translations.faq.headline)}
           </h2>
         </ScrollReveal>
 
         <div className="space-y-3">
           {translations.faq.items.map((item, i) => (
-            <ScrollReveal key={i} delay={i * 80}>
-              <div className="glass-card overflow-hidden">
+            <ScrollReveal key={i} delay={i * 50}>
+              <div className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden">
                 <button
+                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4"
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
                 >
-                  <span className="font-medium">{t(item.question)}</span>
-                  <svg
-                    className={`w-5 h-5 text-muted shrink-0 transition-transform ${
-                      openIndex === i ? "rotate-180" : ""
+                  <span className="font-semibold text-[#1A1A1A] text-sm md:text-base">
+                    {t(item.question)}
+                  </span>
+                  <span
+                    className={`text-[#6B7280] text-xl transition-transform duration-300 flex-shrink-0 ${
+                      openIndex === i ? "rotate-45" : ""
                     }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
+                    +
+                  </span>
                 </button>
                 <div
-                  className={`grid transition-all duration-300 ${
-                    openIndex === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
+                  className={`faq-answer ${openIndex === i ? "open" : ""}`}
+                  style={{ paddingBottom: openIndex === i ? "20px" : "0" }}
                 >
-                  <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm text-muted leading-relaxed">
-                      {t(item.answer)}
-                    </p>
-                  </div>
+                  <p className="px-6 text-sm text-[#6B7280] leading-relaxed">
+                    {t(item.answer)}
+                  </p>
                 </div>
               </div>
             </ScrollReveal>
